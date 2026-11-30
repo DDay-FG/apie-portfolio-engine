@@ -1,0 +1,25 @@
+Third-Party Notices
+
+APIE Portfolio Engine builds on the following open-source and free-to-use packages:
+
+Rust (crates/optimizer)
+- serde and serde_json (MIT OR Apache-2.0): https://serde.rs
+
+Python (apps/api)
+- FastAPI (MIT): https://fastapi.tiangolo.com
+- Pydantic (MIT): https://docs.pydantic.dev
+- Uvicorn (BSD-3-Clause): https://www.uvicorn.org
+- HTTPX (BSD-3-Clause): https://www.python-httpx.org
+- psycopg (LGPL-3.0-or-later, dynamically imported Python package): https://www.psycopg.org
+- APScheduler (MIT): https://apscheduler.readthedocs.io
+
+Web (apps/web)
+- Next.js (MIT): https://nextjs.org
+- React and React DOM (MIT): https://react.dev
+- GSAP (Standard "No Charge" License, https://gsap.com/standard-license)
+- Lenis (MIT): https://lenis.darkroom.engineering
+- Google Fonts: Manrope and IBM Plex Mono (SIL Open Font License 1.1)
+
+Optional Local Infrastructure (compose.yaml)
+- PostgreSQL (PostgreSQL License): https://www.postgresql.org
+- ClickHouse (Apache-2.0): https://clickhouse.com

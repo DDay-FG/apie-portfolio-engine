@@ -1,0 +1,14 @@
+{
+  "name": "apie-portfolio-engine",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "lint:web": "npm --workspace apps/web run lint",
+    "test:api": "cd apps/api && PYTHONPATH=. UV_CACHE_DIR=/tmp/uv-cache uv run python -m unittest discover -s tests -p \"test_*.py\"",
+    "test:web": "npm run lint:web && npm run build:web"
+  }
+}

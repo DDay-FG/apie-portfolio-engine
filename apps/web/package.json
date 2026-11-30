@@ -1,0 +1,23 @@
+{
+  "name": "apie-web",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "gsap": "^3.14.2",
+    "lenis": "^1.3.19",
+    "next": "^16.4.6",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.10"
+  }
+}

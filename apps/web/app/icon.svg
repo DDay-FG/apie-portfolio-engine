@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="apieGradient" x1="8" x2="56" y1="8" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f5b78" />
+      <stop offset="1" stop-color="#1fa48a" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#081c24" />
+  <path
+    d="M16 44.5 25.5 22h5.7L40.6 44.5h-5.8l-1.7-4.6H22.8l-1.7 4.6Zm8.8-9h6.4l-3.2-8.7Z"
+    fill="url(#apieGradient)"
+  />
+  <path
+    d="M43.5 21.5h4.5v23h-4.5z"
+    fill="#c5f3e7"
+  />
+</svg>

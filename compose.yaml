@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: apie
+      POSTGRES_USER: apie
+      POSTGRES_PASSWORD: apie
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apie -d apie"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    ports:
+      - "${APIE_DB_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    environment:
+      CLICKHOUSE_DB: apie
+      CLICKHOUSE_USER: apie
+      CLICKHOUSE_PASSWORD: apie
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "clickhouse-client --host 127.0.0.1 --user \"$$CLICKHOUSE_USER\" --password \"$$CLICKHOUSE_PASSWORD\" --query 'SELECT 1' >/dev/null 2>&1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - "${APIE_CH_HTTP_PORT:-8123}:8123"
+      - "${APIE_CH_NATIVE_PORT:-9000}:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+
+  app:
+    build:
+      context: .
+    env_file:
+      - path: ./.secrets/.env
+        required: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    environment:
+      DATABASE_BACKEND: postgres
+      DATABASE_URL: postgresql://apie:apie@postgres:5432/apie
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_DATABASE: apie
+      CLICKHOUSE_USER: apie
+      CLICKHOUSE_PASSWORD: apie
+      CORS_ALLOWED_ORIGINS: http://127.0.0.1:${APIE_WEB_PORT:-3000},http://localhost:${APIE_WEB_PORT:-3000}
+      INTERNAL_API_BASE_URL: http://127.0.0.1:8000
+      PORT: 3000
+      API_PORT: 8000
+      HOSTNAME: 0.0.0.0
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - "${APIE_WEB_PORT:-3000}:3000"
+      - "${APIE_API_PORT:-8000}:8000"
+
+volumes:
+  postgres-data:
+  clickhouse-data:

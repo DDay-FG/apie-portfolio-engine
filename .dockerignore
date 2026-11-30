@@ -1,0 +1,11 @@
+.directory
+.git
+.next
+.playwright-cli
+.secure-audit-logs
+apps/api/.venv
+apps/web/.next
+apps/web/node_modules
+crates/optimizer/target
+node_modules
+output
